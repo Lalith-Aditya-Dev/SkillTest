@@ -6,3 +6,4 @@ artifacts/*
 !artifacts/licenses.json
 *.tgz
 *.tsbuildinfo
+artifacts/
