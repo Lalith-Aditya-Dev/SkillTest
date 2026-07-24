@@ -1,0 +1,12 @@
+version: 1
+defaults: { sandbox: fake }
+agents:
+  fake-a: { adapter: fake, model: deterministic }
+  fake-b: { adapter: fake, model: deterministic }
+tests:
+  - name: compare-agents
+    task: "WRITE comparison.txt::identical result"
+    skill: { type: file, path: SKILL.md }
+    repository: { fixture: fixture }
+    agents: [fake-a, fake-b]
+    assertions: [{ type: file-exists, path: comparison.txt }]

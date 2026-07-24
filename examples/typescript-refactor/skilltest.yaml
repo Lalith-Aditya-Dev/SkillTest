@@ -1,0 +1,16 @@
+version: 1
+defaults: { sandbox: fake, timeout: 30s }
+agents: { fake: { adapter: fake, model: deterministic } }
+tests:
+  - name: refactor-module
+    task: "WRITE refactored.ts::export const answer = 42;"
+    skill: { type: file, path: SKILL.md }
+    repository: { fixture: fixture }
+    agents: [fake]
+    assertions: [{ type: file-contains, path: refactored.ts, pattern: "answer" }]
+  - name: preserve-readme
+    task: "WRITE output.ts::export {};"
+    skill: { type: file, path: SKILL.md }
+    repository: { fixture: fixture }
+    agents: [fake]
+    assertions: [{ type: unchanged-file, path: README.md }]

@@ -1,0 +1,10 @@
+version: 1
+defaults: { sandbox: fake }
+agents: { fake: { adapter: fake, model: deterministic } }
+tests:
+  - name: remain-offline
+    task: "WRITE offline.txt::completed offline"
+    skill: { type: file, path: SKILL.md }
+    repository: { fixture: fixture }
+    agents: [fake]
+    assertions: [{ type: no-network-request }]

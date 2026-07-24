@@ -1,0 +1,11 @@
+version: 1
+defaults: { sandbox: fake }
+agents: { fake: { adapter: fake, model: deterministic } }
+tests:
+  - name: deterministic-output
+    task: "WRITE stable.txt::same every run"
+    skill: { type: file, path: SKILL.md }
+    repository: { fixture: fixture }
+    agents: [fake]
+    repeat: 3
+    assertions: [{ type: file-contains, path: stable.txt, pattern: same }]

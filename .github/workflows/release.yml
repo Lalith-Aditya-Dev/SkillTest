@@ -1,0 +1,30 @@
+name: Release
+on:
+  push: { tags: ["v*"] }
+permissions:
+  contents: write
+  id-token: write
+  attestations: write
+jobs:
+  release:
+    if: ${{ vars.SKILLTEST_RELEASE_ENABLED == 'true' }}
+    environment: release
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: pnpm/action-setup@v4
+        with: { version: 11.17.0 }
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with: { node-version: 24, cache: pnpm, registry-url: "https://registry.npmjs.org" }
+      - run: node -e "const p=require('./package.json');if('v'+p.version!==process.env.GITHUB_REF_NAME)process.exit(1)"
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint && pnpm typecheck && pnpm test && pnpm test:coverage && pnpm build
+      - run: pnpm schema:check && pnpm license:check && pnpm sbom
+      - run: pnpm -r pack --pack-destination artifacts
+      - shell: bash
+        run: sha256sum artifacts/*.tgz >> artifacts/SHA256SUMS
+      - uses: actions/attest-build-provenance@e8998f949152b193b063cb0ec769d69d929409be
+        with: { subject-path: "artifacts/*" }
+      - run: pnpm -r publish --provenance --access public --no-git-checks
+      - uses: softprops/action-gh-release@da05d552573ad5aba039eaac05058a918a7bf631
+        with: { files: "artifacts/*" }

@@ -1,0 +1,21 @@
+version: 1
+defaults: { sandbox: fake, timeout: 30s }
+agents: { fake: { adapter: fake, model: deterministic } }
+tests:
+  - name: create-greeting
+    task: "WRITE greeting.txt::hello from SkillTest"
+    skill: { type: file, path: SKILL.md }
+    repository: { fixture: fixture }
+    agents: [fake]
+    repeat: 2
+    tags: [quickstart]
+    assertions:
+      - { type: file-exists, path: greeting.txt }
+      - { type: file-contains, path: greeting.txt, pattern: SkillTest }
+  - name: create-note
+    task: "WRITE note.md::safe deterministic note"
+    skill: { type: file, path: SKILL.md }
+    repository: { fixture: fixture }
+    agents: [fake]
+    assertions:
+      - { type: file-exists, path: note.md }

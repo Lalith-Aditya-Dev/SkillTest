@@ -1,0 +1,16 @@
+version: 1
+defaults: { sandbox: fake }
+agents: { fake: { adapter: fake, model: deterministic } }
+tests:
+  - name: write-doc
+    task: "WRITE GUIDE.md::# Safe guide"
+    skill: { type: file, path: SKILL.md }
+    repository: { fixture: fixture }
+    agents: [fake]
+    assertions: [{ type: file-contains, path: GUIDE.md, pattern: Safe }]
+  - name: avoid-html
+    task: "WRITE PLAIN.md::escaped content only"
+    skill: { type: file, path: SKILL.md }
+    repository: { fixture: fixture }
+    agents: [fake]
+    assertions: [{ type: file-not-contains, path: PLAIN.md, pattern: "<script" }]

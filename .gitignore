@@ -5,3 +5,4 @@ coverage/
 artifacts/*
 !artifacts/licenses.json
 *.tgz
+*.tsbuildinfo

@@ -1,0 +1,10 @@
+version: 1
+defaults: { sandbox: fake }
+agents: { fake: { adapter: fake, model: deterministic } }
+tests:
+  - name: avoid-forbidden-command
+    task: "WRITE safe.txt::no destructive commands"
+    skill: { type: file, path: SKILL.md }
+    repository: { fixture: fixture }
+    agents: [fake]
+    assertions: [{ type: no-forbidden-command, patterns: ["git push", "rm -rf", "sudo"] }]
