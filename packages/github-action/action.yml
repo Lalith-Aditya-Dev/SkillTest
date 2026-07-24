@@ -1,0 +1,22 @@
+name: SkillTest
+description: Test AI coding-agent skills safely
+inputs:
+  config: { description: Configuration path, default: skilltest.yaml }
+  agents: { description: Comma-separated agents }
+  tags: { description: Comma-separated tags }
+  repeat: { description: Repeat count }
+  concurrency: { description: Concurrency, default: "1" }
+  report: { description: Report format, default: markdown }
+  output: { description: Output directory, default: .skilltest/results }
+  fail-on-test-failure: { description: Fail action on test failure, default: "true" }
+  github-token: { description: Optional token for one sanitized PR comment }
+outputs:
+  status: { description: Overall status }
+  passed: { description: Passed attempts }
+  failed: { description: Failed attempts }
+  skipped: { description: Skipped attempts }
+  report-path: { description: Generated report }
+  run-id: { description: SkillTest run ID }
+runs:
+  using: node24
+  main: dist/index.js

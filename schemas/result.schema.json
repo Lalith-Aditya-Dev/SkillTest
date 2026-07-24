@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://skilltest.dev/schemas/result.schema.json",
+  "type": "object",
+  "required": ["schemaVersion","runId","status","startedAt","finishedAt","attempts","metrics"],
+  "properties": {
+    "schemaVersion": { "const": 1 }, "runId": { "type": "string" },
+    "status": { "enum": ["passed","failed","error"] },
+    "startedAt": { "type": "string", "format": "date-time" }, "finishedAt": { "type": "string", "format": "date-time" },
+    "attempts": { "type": "array" }, "metrics": { "type": "object" }
+  }
+}

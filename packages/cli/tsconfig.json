@@ -1,0 +1,1 @@
+{"extends":"../../tsconfig.base.json","compilerOptions":{"composite":true,"rootDir":"src","outDir":"dist"},"references":[{"path":"../core"},{"path":"../reporters"},{"path":"../sandbox-docker"},{"path":"../adapter-claude-code"},{"path":"../adapter-codex"},{"path":"../adapter-gemini-cli"},{"path":"../adapter-opencode"}],"include":["src/**/*.ts"]}

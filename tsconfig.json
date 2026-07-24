@@ -1,0 +1,14 @@
+{
+  "files": [],
+  "references": [
+    { "path": "packages/core" },
+    { "path": "packages/sandbox-docker" },
+    { "path": "packages/reporters" },
+    { "path": "packages/adapter-claude-code" },
+    { "path": "packages/adapter-codex" },
+    { "path": "packages/adapter-gemini-cli" },
+    { "path": "packages/adapter-opencode" },
+    { "path": "packages/cli" },
+    { "path": "packages/github-action" }
+  ]
+}

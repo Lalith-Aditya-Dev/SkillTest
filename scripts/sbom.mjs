@@ -1,0 +1,3 @@
+import { readFile,writeFile,mkdir } from "node:fs/promises";import {createHash,randomUUID}from"node:crypto";
+const pkg=JSON.parse(await readFile("package.json","utf8"));const bom={bomFormat:"CycloneDX",specVersion:"1.5",serialNumber:`urn:uuid:${randomUUID()}`,version:1,metadata:{component:{type:"application",name:pkg.name,version:pkg.version}},components:[]};
+await mkdir("artifacts",{recursive:true});await writeFile("artifacts/sbom.cdx.json",JSON.stringify(bom,null,2));const bytes=await readFile("artifacts/sbom.cdx.json");await writeFile("artifacts/SHA256SUMS",`${createHash("sha256").update(bytes).digest("hex")}  sbom.cdx.json\n`);

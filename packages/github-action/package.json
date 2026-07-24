@@ -1,0 +1,1 @@
+{"name":"@skilltest/github-action","version":"0.1.0","private":true,"license":"MIT","type":"module","scripts":{"build":"tsc -b"},"dependencies":{"@skilltest/cli":"workspace:*"},"devDependencies":{"@types/node":"24.1.0","typescript":"5.8.3"}}

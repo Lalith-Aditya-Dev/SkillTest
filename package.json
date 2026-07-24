@@ -1,0 +1,30 @@
+{
+  "name": "skilltest",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "packageManager": "pnpm@11.17.0",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "build": "tsc -b",
+    "lint": "eslint .",
+    "typecheck": "tsc -b --pretty false",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "test:integration": "vitest run --config vitest.integration.ts",
+    "license:check": "node scripts/license-check.mjs",
+    "schema:check": "node scripts/schema-check.mjs",
+    "cli": "node packages/cli/dist/cli.js",
+    "sbom": "node scripts/sbom.mjs"
+  },
+  "devDependencies": {
+    "@eslint/js": "9.32.0",
+    "@types/node": "24.1.0",
+    "@vitest/coverage-v8": "3.2.4",
+    "eslint": "9.32.0",
+    "typescript": "5.8.3",
+    "typescript-eslint": "8.38.0",
+    "vitest": "3.2.4"
+  }
+}

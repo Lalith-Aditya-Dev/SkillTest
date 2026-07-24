@@ -1,0 +1,7 @@
+node_modules/
+dist/
+coverage/
+.skilltest/results/
+artifacts/*
+!artifacts/licenses.json
+*.tgz
